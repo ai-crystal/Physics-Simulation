@@ -4,7 +4,7 @@
 
 本册讲会皱、会断、会回弹。
 
-共 12 章 · 152 页
+共 12 章 · 146 页
 
 [从第 1 章开始](chapters/ch01.md)　·　<a href="https://ai-crystal.github.io/Physics-Simulation/output/v4-deform.pdf" target="_blank" rel="noopener" data-router-ignore>下载本册 PDF</a>
 

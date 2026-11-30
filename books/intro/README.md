@@ -4,7 +4,7 @@
 
 本册讲从抛物线到可微世界。
 
-共 12 章 · 109 页
+共 12 章 · 104 页
 
 [从第 1 章开始](chapters/ch01.md)　·　<a href="https://ai-crystal.github.io/Physics-Simulation/output/v1-intro.pdf" target="_blank" rel="noopener" data-router-ignore>下载本册 PDF</a>
 

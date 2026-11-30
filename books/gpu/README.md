@@ -4,7 +4,7 @@
 
 本册讲一帧十六毫秒的预算。
 
-共 11 章 · 122 页
+共 11 章 · 116 页
 
 [从第 1 章开始](chapters/ch01.md)　·　<a href="https://ai-crystal.github.io/Physics-Simulation/output/v7-gpu.pdf" target="_blank" rel="noopener" data-router-ignore>下载本册 PDF</a>
 
