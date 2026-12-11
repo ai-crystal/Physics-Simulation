@@ -37,6 +37,7 @@
       .markdown-section { padding: 20px 18px 60px; }
     }
   </style>
+  <link rel="stylesheet" href="assets/bookkit-theme.css?v=71ea7eb7">
 </head>
 <body>
   <div id="app">加载中……</div>
@@ -88,7 +89,9 @@
             document.querySelectorAll('.markdown-section img').forEach(function (img) {
               var src = img.getAttribute('src') || '';
               if (src && !/^(https?:|\/|data:)/.test(src)) {
-                img.setAttribute('src', normalize(src));
+                // 项目页部署在 /<仓库名>/ 下，相对路径要多退一层，否则 GitHub Pages 会 404
+                var base = location.pathname.replace(/[^\/]*$/, '').replace(/\/$/, '');
+                img.setAttribute('src', base + normalize(src));
               }
             });
             // [@key] -> [N]，点击跳到本册参考文献（books/build/cites.js 由 gen_appendix.py 生成）
