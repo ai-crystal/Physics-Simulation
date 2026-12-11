@@ -4,7 +4,7 @@
 
 本册讲沙、雪、泡沫与岩浆。
 
-共 11 章 · 124 页
+共 11 章
 
 [从第 1 章开始](chapters/ch01.md)　·　<a href="https://ai-crystal.github.io/Physics-Simulation/output/v6-particle.pdf" target="_blank" rel="noopener" data-router-ignore>下载本册 PDF</a>
 

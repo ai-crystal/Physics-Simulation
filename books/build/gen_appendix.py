@@ -57,8 +57,9 @@ def collect(bookdir, meta):
             print("  ! 缺少", rel)
             continue
         txt = open(p, encoding="utf-8").read()
-        for m in re.finditer(r"\[@([A-Za-z0-9_,;\s]+)\]", txt):
-            for k in re.split(r"[,;]\s*", m.group(1)):
+        # 键允许连字符；多键可写成 [@a,b] / [@a,@b] / [@a; @b]
+        for m in re.finditer(r"\[@([A-Za-z0-9_\-]+(?:\s*[,;]\s*@?[A-Za-z0-9_\-]+)*)\]", txt):
+            for k in re.split(r"[,;]\s*@?", m.group(1)):
                 k = k.strip()
                 if k and k not in seen:
                     seen.add(k)

@@ -91,6 +91,48 @@
                 img.setAttribute('src', normalize(src));
               }
             });
+            // [@key] -> [N]，点击跳到本册参考文献（books/build/cites.js 由 gen_appendix.py 生成）
+            var mBook = route.match(/^books\/([^\/]+)\//);
+            var citeMap = window.CITES_BY_BOOK && mBook ? window.CITES_BY_BOOK[mBook[1]] : null;
+            if (citeMap) {
+              var cRoot = document.querySelector('.markdown-section');
+              var cWalker = document.createTreeWalker(cRoot, NodeFilter.SHOW_TEXT, {
+                acceptNode: function (n) {
+                  if (!/\[@[A-Za-z0-9_\-]/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+                  for (var p = n.parentNode; p && p !== cRoot; p = p.parentNode) {
+                    var tag = p.tagName;
+                    if (tag === 'PRE' || tag === 'CODE' || tag === 'SCRIPT' || tag === 'STYLE') {
+                      return NodeFilter.FILTER_REJECT;
+                    }
+                    if (p.classList && p.classList.contains('katex')) return NodeFilter.FILTER_REJECT;
+                  }
+                  return NodeFilter.FILTER_ACCEPT;
+                }
+              });
+              var cNodes = [];
+              while (cWalker.nextNode()) cNodes.push(cWalker.currentNode);
+              cNodes.forEach(function (node) {
+                var text = node.nodeValue, frag = document.createDocumentFragment(), last = 0;
+                text.replace(/\[@([A-Za-z0-9_\-]+(?:\s*[,;]\s*@?[A-Za-z0-9_\-]+)*)\]/g,
+                  function (m, keys, off) {
+                    if (off > last) frag.appendChild(document.createTextNode(text.slice(last, off)));
+                    keys.split(/[,;]\s*@?/).forEach(function (k) {
+                      k = k.trim();
+                      var it = citeMap[k];
+                      if (!it) { frag.appendChild(document.createTextNode(k)); return; }
+                      var a = document.createElement('a');
+                      a.className = 'cite';
+                      a.href = '#/books/' + mBook[1] + '/appendix/refs?id=ref-' + it.n;
+                      a.textContent = '[' + it.n + ']';
+                      frag.appendChild(a);
+                    });
+                    last = off + m.length;
+                    return m;
+                  });
+                if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+                if (last > 0) node.parentNode.replaceChild(frag, node);
+              });
+            }
             if (window.renderMathInElement) {
               window.renderMathInElement(document.querySelector('.markdown-section'), {
                 delimiters: [
@@ -108,6 +150,8 @@
       ]
     };
   </script>
+  <!-- 各册引用编号表（gen_appendix.py 生成） -->
+  <script src="books/build/cites.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.5/dist/mermaid.min.js"></script>

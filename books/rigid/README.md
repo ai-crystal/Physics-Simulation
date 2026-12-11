@@ -4,7 +4,7 @@
 
 本册讲让物体撞在一起。
 
-共 12 章 · 131 页
+共 12 章
 
 [从第 1 章开始](chapters/ch01.md)　·　<a href="https://ai-crystal.github.io/Physics-Simulation/output/v3-rigid.pdf" target="_blank" rel="noopener" data-router-ignore>下载本册 PDF</a>
 

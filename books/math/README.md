@@ -4,7 +4,7 @@
 
 本册讲描述运动与变形的语言。
 
-共 12 章 · 112 页
+共 12 章
 
 [从第 1 章开始](chapters/ch01.md)　·　<a href="https://ai-crystal.github.io/Physics-Simulation/output/v2-math.pdf" target="_blank" rel="noopener" data-router-ignore>下载本册 PDF</a>
 
